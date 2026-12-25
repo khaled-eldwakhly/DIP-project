@@ -64,7 +64,7 @@ export default function Home() {
       formData.append("file", file);
       formData.append("filter_name", filter);
 
-      const res = await fetch("http://localhost:8000/process", {
+      const res = await fetch(`${API}/process`, {
         method: "POST",
         body: formData,
       });
