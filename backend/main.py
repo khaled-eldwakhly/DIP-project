@@ -12,10 +12,8 @@ from filters import edge_segmentation, knn_segmentation
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-    "http://localhost:3000",
-    "https://frontend-ten-ecru-87.vercel.app",
-],
+    allow_origins=["http://localhost:3000"],
+    allow_origin_regex=r"https://frontend-.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
